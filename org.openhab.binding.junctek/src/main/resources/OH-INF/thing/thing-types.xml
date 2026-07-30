@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thing:thing-descriptions bindingId="junctek"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+	xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
+
+	<thing-type id="battery-monitor">
+		<label>Junctek Battery Monitor</label>
+		<description>Junctek KM-F series WiFi battery monitor (coulomb meter)</description>
+		<semantic-equipment-tag>Battery</semantic-equipment-tag>
+
+		<channels>
+			<channel id="voltage" typeId="voltage"/>
+			<channel id="current" typeId="current"/>
+			<channel id="power" typeId="power"/>
+			<channel id="state-of-charge" typeId="state-of-charge"/>
+			<channel id="remaining-capacity" typeId="remaining-capacity"/>
+			<channel id="temperature" typeId="temperature"/>
+			<channel id="direction" typeId="direction"/>
+			<channel id="remaining-time" typeId="remaining-time"/>
+		</channels>
+
+		<config-description>
+			<parameter name="hostname" type="text" required="true">
+				<context>network-address</context>
+				<label>Hostname</label>
+				<description>Hostname or IP address of the device</description>
+			</parameter>
+			<parameter name="port" type="integer" min="1" max="65535">
+				<label>Port</label>
+				<description>TCP port the device's WebSocket endpoint listens on</description>
+				<default>8899</default>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="reconnectInterval" type="integer" unit="s" min="1">
+				<label>Reconnect Interval</label>
+				<description>Delay in seconds before a lost connection is re-established</description>
+				<default>10</default>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="pollInterval" type="integer" unit="s" min="1">
+				<label>Poll Interval</label>
+				<description>Seconds between requests for fresh measurements from the device</description>
+				<default>10</default>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="messageTimeout" type="integer" unit="s" min="1">
+				<label>Message Timeout</label>
+				<description>Seconds without received data after which the connection is considered dead</description>
+				<default>60</default>
+				<advanced>true</advanced>
+			</parameter>
+		</config-description>
+	</thing-type>
+
+	<channel-type id="voltage">
+		<item-type>Number:ElectricPotential</item-type>
+		<label>Voltage</label>
+		<description>Battery voltage</description>
+		<category>Energy</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Voltage</tag>
+		</tags>
+		<state readOnly="true" pattern="%.2f %unit%"/>
+	</channel-type>
+
+	<channel-type id="current">
+		<item-type>Number:ElectricCurrent</item-type>
+		<label>Current</label>
+		<description>Current flowing into (positive) or out of (negative) the battery</description>
+		<category>Energy</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Current</tag>
+		</tags>
+		<state readOnly="true" pattern="%.2f %unit%"/>
+	</channel-type>
+
+	<channel-type id="power">
+		<item-type>Number:Power</item-type>
+		<label>Power</label>
+		<description>Momentary charging or discharging power</description>
+		<category>Energy</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Power</tag>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="state-of-charge">
+		<item-type>Number:Dimensionless</item-type>
+		<label>State of Charge</label>
+		<description>Remaining battery capacity in percent</description>
+		<category>BatteryLevel</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Energy</tag>
+		</tags>
+		<state readOnly="true" pattern="%.0f %%"/>
+	</channel-type>
+
+	<channel-type id="remaining-capacity">
+		<item-type>Number:ElectricCharge</item-type>
+		<label>Remaining Capacity</label>
+		<description>Remaining battery capacity in ampere-hours</description>
+		<category>Battery</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Energy</tag>
+		</tags>
+		<state readOnly="true" pattern="%.2f %unit%"/>
+	</channel-type>
+
+	<channel-type id="temperature">
+		<item-type>Number:Temperature</item-type>
+		<label>Temperature</label>
+		<description>Temperature measured by the battery monitor</description>
+		<category>Temperature</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Temperature</tag>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="direction">
+		<item-type>String</item-type>
+		<label>Direction</label>
+		<description>Whether the battery is currently charging or discharging</description>
+		<category>Battery</category>
+		<tags>
+			<tag>Status</tag>
+		</tags>
+		<state readOnly="true">
+			<options>
+				<option value="CHARGING">Charging</option>
+				<option value="DISCHARGING">Discharging</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="remaining-time">
+		<item-type>Number:Time</item-type>
+		<label>Remaining Time</label>
+		<description>Estimated time until the battery is full (charging) or empty (discharging)</description>
+		<category>Time</category>
+		<tags>
+			<tag>Status</tag>
+			<tag>Duration</tag>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+</thing:thing-descriptions>
